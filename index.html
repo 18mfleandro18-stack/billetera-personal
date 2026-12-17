@@ -6,6 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0b0f14" />
+  <link rel="apple-touch-icon" href="./logo.png" />
   <title>Mi Billetera</title>
   <style>
     :root {
@@ -76,7 +77,7 @@
     }
 
     .auth-brand h1 {
-      margin: 8px 0 4px;
+      margin: 10px 0 4px;
       font-size: 24px;
       letter-spacing: -0.3px;
     }
@@ -88,10 +89,10 @@
     }
 
     .logo-badge {
-      width: 56px;
-      height: 56px;
+      width: 72px;
+      height: 72px;
       margin: 0 auto;
-      border-radius: 16px;
+      border-radius: 18px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
       place-items: center;
@@ -99,6 +100,14 @@
       font-size: 24px;
       color: #07111c;
       box-shadow: 0 8px 24px rgba(56,189,248,0.28);
+      overflow: hidden;
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .tabs-inline {
@@ -570,7 +579,9 @@
   <div id="authScreen" class="auth-screen hidden">
     <div class="auth-card">
       <div class="auth-brand">
-        <div class="logo-badge">$</div>
+        <div class="logo-badge">
+          <img src="./logo.png" alt="Logo Mi Billetera" />
+        </div>
         <h1>Mi Billetera</h1>
         <p>Usuario local en este iPhone • Efectivo y Transferencias</p>
       </div>
