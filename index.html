@@ -19,12 +19,11 @@
       --accent: #38bdf8;
       --accent-2: #2563eb;
       --accent-soft: rgba(56, 189, 248, 0.14);
-      --ok: #34d399;
       --danger: #f87171;
       --radius: 18px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -43,12 +42,14 @@
       justify-content: center;
     }
 
-    .app {
-      width: 100%;
-      max-width: 460px;
-      min-height: 100vh;
-      padding: calc(16px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
-      position: relative;
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    figure {
+      margin: 0;
     }
 
     /* AUTH SCREEN */
@@ -56,11 +57,10 @@
       width: 100%;
       max-width: 420px;
       min-height: 100vh;
-      padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+      padding: calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 18px;
     }
 
     .auth-card {
@@ -96,9 +96,6 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 24px;
-      color: #07111c;
       box-shadow: 0 8px 24px rgba(56,189,248,0.28);
       overflow: hidden;
     }
@@ -112,13 +109,13 @@
 
     .tabs-inline {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 4px;
       margin-bottom: 16px;
-      gap: 4px;
+      gap: 6px;
     }
 
     .tabs-inline button {
@@ -154,7 +151,6 @@
       border-radius: 50%;
       background: var(--surface-2);
       border: 2px solid var(--accent);
-      object-fit: cover;
       display: grid;
       place-items: center;
       font-weight: 700;
@@ -179,13 +175,23 @@
 
     input, select {
       width: 100%;
-      padding: 12px 13px;
+      min-width: 0;
+      max-width: 100%;
+      padding: 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
       font-size: 15px;
       outline: none;
+    }
+
+    input[type="month"],
+    input[type="date"] {
+      min-height: 46px;
+      font-size: 14px;
+      padding: 10px 12px;
+      line-height: 1.2;
     }
 
     input:focus, select:focus {
@@ -200,7 +206,7 @@
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      transition: transform 0.08s ease;
     }
 
     .btn:active {
@@ -231,6 +237,23 @@
       width: auto;
     }
 
+    .btn-transfer-bar {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(37, 99, 235, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
     .user-chip {
       display: flex;
       align-items: center;
@@ -243,11 +266,6 @@
       cursor: pointer;
     }
 
-    .user-chip.selected {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
     .error-msg {
       color: var(--danger);
       font-size: 13px;
@@ -255,11 +273,19 @@
       min-height: 18px;
     }
 
-    /* HEADER */
+    /* MAIN APP */
+    .app {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(92px + env(safe-area-inset-bottom));
+    }
+
     .header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
@@ -267,6 +293,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .header-avatar {
@@ -281,6 +308,7 @@
       font-weight: 700;
       color: var(--accent);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .header-avatar img {
@@ -299,6 +327,12 @@
       font-size: 16px;
     }
 
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
     .icon-btn {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -310,7 +344,6 @@
       cursor: pointer;
     }
 
-    /* HERO BALANCE */
     .hero-card {
       background: linear-gradient(145deg, #162231 0%, #0f1722 65%, #111c2b 100%);
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -338,14 +371,14 @@
     .hero-sub {
       font-size: 13px;
       color: var(--muted);
+      margin: 0;
     }
 
-    /* GRID SPLIT */
     .split-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .card {
@@ -358,6 +391,7 @@
 
     .split-card {
       margin-bottom: 0;
+      min-width: 0;
     }
 
     .split-card small {
@@ -367,7 +401,7 @@
     }
 
     .split-card .amount {
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 800;
       margin: 6px 0 10px;
       color: var(--text);
@@ -375,7 +409,7 @@
 
     .split-actions {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
     }
 
@@ -405,12 +439,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin: 6px 0 10px;
+      margin: 0 0 10px;
       font-size: 15px;
       font-weight: 700;
+      gap: 8px;
     }
 
-    .account-row, .tx-row, .cat-row {
+    .list-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -419,30 +454,30 @@
       gap: 10px;
     }
 
-    .account-row:last-child, .tx-row:last-child, .cat-row:last-child {
+    .list-item:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .account-dot, .cat-dot {
+    .color-dot {
       width: 11px;
       height: 11px;
       border-radius: 50%;
       flex-shrink: 0;
     }
 
-    .row-left {
+    .item-main {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
 
-    .row-info {
+    .item-text {
       min-width: 0;
     }
 
-    .row-info strong {
+    .item-text strong {
       display: block;
       font-size: 14px;
       white-space: nowrap;
@@ -450,7 +485,7 @@
       text-overflow: ellipsis;
     }
 
-    .row-info small {
+    .item-text small {
       display: block;
       color: var(--muted);
       font-size: 12px;
@@ -467,14 +502,30 @@
       color: var(--accent);
     }
 
+    .badge-transfer {
+      background: rgba(37, 99, 235, 0.25);
+      color: #93c5fd;
+    }
+
     .amount-pos { color: var(--accent); font-weight: 800; }
     .amount-neg { color: var(--danger); font-weight: 800; }
 
+    /* FILTERS WITHOUT COLLISIONS */
     .filters-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 10px;
+      margin-bottom: 12px;
+    }
+
+    .filter-field {
+      min-width: 0;
+    }
+
+    @media (max-width: 390px) {
+      .filters-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
 
     /* BOTTOM NAV */
@@ -489,7 +540,7 @@
       backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       padding: 8px 8px calc(10px + env(safe-area-inset-bottom));
       z-index: 20;
     }
@@ -518,50 +569,55 @@
       background: var(--accent-soft);
     }
 
-    /* MODAL */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 8, 12, 0.78);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      background: var(--surface);
+    /* DIALOGS */
+    dialog.sheet {
       border: 1px solid var(--border);
       border-bottom: none;
       border-radius: 24px 24px 0 0;
+      background: var(--surface);
+      color: var(--text);
+      width: 100%;
+      max-width: 460px;
+      margin: auto auto 0;
       padding: 18px 18px calc(22px + env(safe-area-inset-bottom));
       max-height: 92vh;
       overflow-y: auto;
     }
 
-    .modal-head {
+    dialog.sheet::backdrop {
+      background: rgba(5, 8, 12, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .sheet-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
     }
 
-    .modal-head h3 {
+    .sheet-head h2 {
       margin: 0;
       font-size: 18px;
     }
 
     .row-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .backup-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .backup-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
     }
 
     .hidden { display: none !important; }
@@ -576,211 +632,235 @@
 <body>
 
   <!-- AUTH SCREEN -->
-  <div id="authScreen" class="auth-screen hidden">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <div class="logo-badge">
+  <main id="authScreen" class="auth-screen hidden">
+    <section class="auth-card" aria-label="Acceso de usuario">
+      <header class="auth-brand">
+        <figure class="logo-badge">
           <img src="./logo.png" alt="Logo Mi Billetera" />
-        </div>
+        </figure>
         <h1>Mi Billetera</h1>
-        <p>Usuario local en este iPhone • Efectivo y Transferencias</p>
-      </div>
+        <p>Efectivo, transferencias y respaldo JSON</p>
+      </header>
 
-      <div class="tabs-inline">
-        <button id="tabLogin" class="active" onclick="setAuthTab('login')">Iniciar sesión</button>
-        <button id="tabRegister" onclick="setAuthTab('register')">Crear usuario</button>
-      </div>
+      <nav class="tabs-inline" aria-label="Tipo de acceso">
+        <button type="button" id="tabLogin" class="active" onclick="setAuthTab('login')">Iniciar sesión</button>
+        <button type="button" id="tabRegister" onclick="setAuthTab('register')">Crear usuario</button>
+      </nav>
 
       <!-- LOGIN -->
-      <div id="loginForm">
-        <div id="savedUsersList"></div>
-        <label class="field-label">Usuario</label>
+      <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+        <ul id="savedUsersList"></ul>
+        <label class="field-label" for="loginUsername">Usuario</label>
         <input id="loginUsername" type="text" placeholder="Ej: Matías" autocomplete="username" />
-        <label class="field-label">Contraseña</label>
+
+        <label class="field-label" for="loginPassword">Contraseña</label>
         <input id="loginPassword" type="password" placeholder="Tu contraseña" autocomplete="current-password" />
-        <div id="loginError" class="error-msg"></div>
-        <button class="btn btn-primary" onclick="handleLogin()">Entrar a mi billetera</button>
-      </div>
+
+        <p id="loginError" class="error-msg" role="alert"></p>
+        <button type="submit" class="btn btn-primary">Entrar a mi billetera</button>
+      </form>
 
       <!-- REGISTER -->
-      <div id="registerForm" class="hidden">
-        <div class="avatar-picker">
-          <div id="regAvatarPreview" class="avatar-preview">?</div>
-          <div style="flex:1">
-            <label class="field-label" style="margin:0 0 6px">Foto de perfil (opcional)</label>
+      <form id="registerForm" class="hidden" onsubmit="event.preventDefault(); handleRegister();">
+        <fieldset class="avatar-picker" style="border-style:solid;">
+          <figure id="regAvatarPreview" class="avatar-preview">?</figure>
+          <div style="flex:1;min-width:0;">
+            <label class="field-label" for="regAvatarInput" style="margin:0 0 6px">Foto de perfil (opcional)</label>
             <input id="regAvatarInput" type="file" accept="image/*" style="padding:8px;font-size:12px;" onchange="previewImage(this, 'reg')" />
           </div>
-        </div>
-        <label class="field-label">Nombre de usuario</label>
+        </fieldset>
+
+        <label class="field-label" for="regUsername">Nombre de usuario</label>
         <input id="regUsername" type="text" placeholder="Ej: Matías" />
-        <label class="field-label">Contraseña</label>
+
+        <label class="field-label" for="regPassword">Contraseña</label>
         <input id="regPassword" type="password" placeholder="Elegí una contraseña" />
-        <div id="regError" class="error-msg"></div>
-        <button class="btn btn-primary" onclick="handleRegister()">Crear cuenta y entrar</button>
-      </div>
-    </div>
-  </div>
+
+        <p id="regError" class="error-msg" role="alert"></p>
+        <button type="submit" class="btn btn-primary">Crear cuenta y entrar</button>
+      </form>
+    </section>
+  </main>
 
   <!-- MAIN APP -->
   <div id="mainApp" class="app hidden">
     <header class="header">
       <div class="user-pill">
-        <div id="headerAvatar" class="header-avatar" onclick="openProfileModal()">U</div>
+        <button type="button" id="headerAvatar" class="header-avatar" onclick="openProfileModal()" title="Perfil y respaldo JSON">U</button>
         <div class="greeting">
           <small>Billetera personal</small>
           <strong id="headerName">Usuario</strong>
         </div>
       </div>
-      <button class="icon-btn" onclick="logout()">Salir</button>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" onclick="openProfileModal()">JSON / Perfil</button>
+        <button type="button" class="icon-btn" onclick="logout()">Salir</button>
+      </div>
     </header>
 
-    <!-- VIEW: INICIO -->
-    <section id="viewHome">
-      <div class="hero-card">
-        <small>Saldo total disponible</small>
-        <div id="totalBalance" class="hero-amount">$0</div>
-        <div id="heroSubtitle" class="hero-sub">Efectivo + Transferencias</div>
-      </div>
+    <main>
+      <!-- VIEW: INICIO -->
+      <section id="viewHome" aria-label="Resumen de saldos">
+        <article class="hero-card">
+          <small>Saldo total disponible</small>
+          <p id="totalBalance" class="hero-amount">$0</p>
+          <p class="hero-sub">Efectivo + Transferencias</p>
+        </article>
 
-      <div class="split-grid">
-        <div class="card split-card">
-          <small>Efectivo</small>
-          <div id="cashBalance" class="amount">$0</div>
-          <div class="split-actions">
-            <button class="mini-btn in" onclick="openTxModal('Efectivo','ingreso')">+ Ingreso</button>
-            <button class="mini-btn out" onclick="openTxModal('Efectivo','egreso')">− Egreso</button>
+        <section class="split-grid" aria-label="Apartados principales">
+          <article class="card split-card">
+            <small>Efectivo</small>
+            <p id="cashBalance" class="amount">$0</p>
+            <div class="split-actions">
+              <button type="button" class="mini-btn in" onclick="openTxModal('Efectivo','ingreso')">+ Ingreso</button>
+              <button type="button" class="mini-btn out" onclick="openTxModal('Efectivo','egreso')">− Egreso</button>
+            </div>
+          </article>
+
+          <article class="card split-card">
+            <small>Transferencia</small>
+            <p id="transferBalance" class="amount">$0</p>
+            <div class="split-actions">
+              <button type="button" class="mini-btn in" onclick="openTxModal('Transferencia','ingreso')">+ Ingreso</button>
+              <button type="button" class="mini-btn out" onclick="openTxModal('Transferencia','egreso')">− Egreso</button>
+            </div>
+          </article>
+        </section>
+
+        <button type="button" class="btn-transfer-bar" onclick="openTransferModal()">⇄ Transferir entre cuentas</button>
+
+        <section class="card" aria-label="Cuentas en Transferencia">
+          <header class="section-title">
+            <h2>Cuentas en Transferencia</h2>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('accounts')">Gestionar</button>
+          </header>
+          <ul id="homeAccountsList"></ul>
+        </section>
+
+        <section class="card" aria-label="Últimos movimientos">
+          <header class="section-title">
+            <h2>Últimos movimientos</h2>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchView('history')">Ver todos</button>
+          </header>
+          <ul id="homeRecentList"></ul>
+        </section>
+      </section>
+
+      <!-- VIEW: HISTORIAL -->
+      <section id="viewHistory" class="hidden" aria-label="Historial y filtros">
+        <form class="card" onsubmit="event.preventDefault(); renderHistory();">
+          <header class="section-title">
+            <h2>Filtrar movimientos</h2>
+          </header>
+          <div class="filters-grid">
+            <div class="filter-field">
+              <label class="field-label" for="filterMonth" style="margin-top:0">Mes</label>
+              <input id="filterMonth" type="month" onchange="renderHistory()" />
+            </div>
+            <div class="filter-field">
+              <label class="field-label" for="filterSection" style="margin-top:0">Apartado</label>
+              <select id="filterSection" onchange="renderHistory()">
+                <option value="Todos">Todos</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Transferencia">Transferencia</option>
+              </select>
+            </div>
+            <div class="filter-field">
+              <label class="field-label" for="filterFrom" style="margin-top:0">Desde</label>
+              <input id="filterFrom" type="date" onchange="renderHistory()" />
+            </div>
+            <div class="filter-field">
+              <label class="field-label" for="filterTo" style="margin-top:0">Hasta</label>
+              <input id="filterTo" type="date" onchange="renderHistory()" />
+            </div>
           </div>
-        </div>
-        <div class="card split-card">
-          <small>Transferencia</small>
-          <div id="transferBalance" class="amount">$0</div>
-          <div class="split-actions">
-            <button class="mini-btn in" onclick="openTxModal('Transferencia','ingreso')">+ Ingreso</button>
-            <button class="mini-btn out" onclick="openTxModal('Transferencia','egreso')">− Egreso</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="clearFilters()">Limpiar filtros</button>
+        </form>
+
+        <section class="card" aria-label="Listado de movimientos">
+          <header class="section-title">
+            <h2>Movimientos</h2>
+            <small id="historyCount" style="color:var(--muted)"></small>
+          </header>
+          <ul id="historyList"></ul>
+        </section>
+      </section>
+
+      <!-- VIEW: CUENTAS -->
+      <section id="viewAccounts" class="hidden" aria-label="Cuentas virtuales">
+        <form class="card" onsubmit="event.preventDefault(); addAccount();">
+          <header class="section-title">
+            <h2>Agregar billetera virtual</h2>
+          </header>
+          <div class="row-2">
+            <input id="newAccName" type="text" placeholder="Ej: Naranja X, Personal Pay" aria-label="Nombre de cuenta" />
+            <input id="newAccColor" type="color" value="#38bdf8" style="height:46px;padding:4px;" aria-label="Color de cuenta" />
           </div>
-        </div>
-      </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:10px">Agregar cuenta</button>
+        </form>
 
-      <div class="card">
-        <div class="section-title">
-          <span>Cuentas en Transferencia</span>
-          <button class="btn btn-secondary btn-sm" onclick="switchView('accounts')">Gestionar</button>
-        </div>
-        <div id="homeAccountsList"></div>
-      </div>
+        <section class="card" aria-label="Mis cuentas manuales">
+          <header class="section-title">
+            <h2>Mis cuentas manuales</h2>
+          </header>
+          <ul id="manageAccountsList"></ul>
+        </section>
+      </section>
 
-      <div class="card">
-        <div class="section-title">
-          <span>Últimos movimientos</span>
-          <button class="btn btn-secondary btn-sm" onclick="switchView('history')">Ver todos</button>
-        </div>
-        <div id="homeRecentList"></div>
-      </div>
-    </section>
-
-    <!-- VIEW: HISTORIAL -->
-    <section id="viewHistory" class="hidden">
-      <div class="card">
-        <div class="section-title"><span>Filtrar movimientos</span></div>
-        <div class="filters-grid">
-          <div>
-            <label class="field-label" style="margin-top:0">Mes</label>
-            <input id="filterMonth" type="month" onchange="renderHistory()" />
-          </div>
-          <div>
-            <label class="field-label" style="margin-top:0">Apartado</label>
-            <select id="filterSection" onchange="renderHistory()">
-              <option value="Todos">Todos</option>
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia">Transferencia</option>
+      <!-- VIEW: CATEGORÍAS -->
+      <section id="viewCategories" class="hidden" aria-label="Categorías">
+        <form class="card" onsubmit="event.preventDefault(); addCategory();">
+          <header class="section-title">
+            <h2>Nueva categoría</h2>
+          </header>
+          <input id="newCatName" type="text" placeholder="Ej: Comida, Sueldo, Transporte" style="margin-bottom:8px" aria-label="Nombre de categoría" />
+          <div class="row-2">
+            <select id="newCatType" aria-label="Tipo de categoría">
+              <option value="ambos">Ingreso y Egreso</option>
+              <option value="ingreso">Solo Ingreso</option>
+              <option value="egreso">Solo Egreso</option>
             </select>
+            <input id="newCatColor" type="color" value="#2563eb" style="height:46px;padding:4px;" aria-label="Color de categoría" />
           </div>
-          <div>
-            <label class="field-label" style="margin-top:0">Desde</label>
-            <input id="filterFrom" type="date" onchange="renderHistory()" />
-          </div>
-          <div>
-            <label class="field-label" style="margin-top:0">Hasta</label>
-            <input id="filterTo" type="date" onchange="renderHistory()" />
-          </div>
-        </div>
-        <button class="btn btn-secondary btn-sm" onclick="clearFilters()">Limpiar filtros</button>
-      </div>
+          <button type="submit" class="btn btn-primary" style="margin-top:10px">Agregar categoría</button>
+        </form>
 
-      <div class="card">
-        <div class="section-title">
-          <span>Movimientos</span>
-          <small id="historyCount" style="color:var(--muted)"></small>
-        </div>
-        <div id="historyList"></div>
-      </div>
-    </section>
-
-    <!-- VIEW: CUENTAS -->
-    <section id="viewAccounts" class="hidden">
-      <div class="card">
-        <div class="section-title"><span>Agregar billetera virtual</span></div>
-        <div class="row-2">
-          <input id="newAccName" type="text" placeholder="Ej: Brubank, Ualá" />
-          <input id="newAccColor" type="color" value="#38bdf8" style="height:46px;padding:4px;" />
-        </div>
-        <button class="btn btn-primary" style="margin-top:10px" onclick="addAccount()">Agregar cuenta</button>
-      </div>
-
-      <div class="card">
-        <div class="section-title"><span>Mis cuentas manuales</span></div>
-        <div id="manageAccountsList"></div>
-      </div>
-    </section>
-
-    <!-- VIEW: CATEGORÍAS -->
-    <section id="viewCategories" class="hidden">
-      <div class="card">
-        <div class="section-title"><span>Nueva categoría</span></div>
-        <input id="newCatName" type="text" placeholder="Ej: Comida, Sueldo, Transporte" style="margin-bottom:8px" />
-        <div class="row-2">
-          <select id="newCatType">
-            <option value="ambos">Ingreso y Egreso</option>
-            <option value="ingreso">Solo Ingreso</option>
-            <option value="egreso">Solo Egreso</option>
-          </select>
-          <input id="newCatColor" type="color" value="#2563eb" style="height:46px;padding:4px;" />
-        </div>
-        <button class="btn btn-primary" style="margin-top:10px" onclick="addCategory()">Agregar categoría</button>
-      </div>
-
-      <div class="card">
-        <div class="section-title"><span>Categorías guardadas</span></div>
-        <div id="manageCategoriesList"></div>
-      </div>
-    </section>
+        <section class="card" aria-label="Categorías guardadas">
+          <header class="section-title">
+            <h2>Categorías guardadas</h2>
+          </header>
+          <ul id="manageCategoriesList"></ul>
+        </section>
+      </section>
+    </main>
 
     <!-- BOTTOM NAV -->
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-view="home" onclick="switchView('home')"><span class="ico">⌂</span>Inicio</button>
-      <button class="nav-btn" data-view="history" onclick="switchView('history')"><span class="ico">☰</span>Historial</button>
-      <button class="nav-btn" data-view="accounts" onclick="switchView('accounts')"><span class="ico">▤</span>Cuentas</button>
-      <button class="nav-btn" data-view="categories" onclick="switchView('categories')"><span class="ico">●</span>Categorías</button>
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-btn active" data-view="home" onclick="switchView('home')"><span class="ico">⌂</span>Inicio</button>
+      <button type="button" class="nav-btn" data-view="history" onclick="switchView('history')"><span class="ico">☰</span>Historial</button>
+      <button type="button" class="nav-btn" data-view="accounts" onclick="switchView('accounts')"><span class="ico">▤</span>Cuentas</button>
+      <button type="button" class="nav-btn" data-view="categories" onclick="switchView('categories')"><span class="ico">●</span>Categorías</button>
     </nav>
   </div>
 
-  <!-- MODAL MOVIMIENTO -->
-  <div id="txModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="txModalTitle">Nuevo movimiento</h3>
-        <button class="icon-btn" onclick="closeModal('txModal')">Cerrar</button>
-      </div>
+  <!-- DIALOG MOVIMIENTO -->
+  <dialog id="txDialog" class="sheet">
+    <form onsubmit="event.preventDefault(); saveTx();">
+      <header class="sheet-head">
+        <h2 id="txModalTitle">Nuevo movimiento</h2>
+        <button type="button" class="icon-btn" onclick="closeDialog('txDialog')">Cerrar</button>
+      </header>
+
       <div class="row-2">
         <div>
-          <label class="field-label">Apartado</label>
+          <label class="field-label" for="txSection">Apartado</label>
           <select id="txSection" onchange="toggleTxAccount()">
             <option value="Efectivo">Efectivo</option>
             <option value="Transferencia">Transferencia</option>
           </select>
         </div>
         <div>
-          <label class="field-label">Tipo</label>
+          <label class="field-label" for="txType">Tipo</label>
           <select id="txType">
             <option value="ingreso">Ingreso</option>
             <option value="egreso">Egreso</option>
@@ -789,45 +869,88 @@
       </div>
 
       <div id="txAccountWrap" class="hidden">
-        <label class="field-label">Aplicación / Cuenta virtual</label>
+        <label class="field-label" for="txAccount">Aplicación / Cuenta virtual</label>
         <select id="txAccount"></select>
       </div>
 
-      <label class="field-label">Monto ($)</label>
+      <label class="field-label" for="txAmount">Monto ($)</label>
       <input id="txAmount" type="number" step="0.01" inputmode="decimal" placeholder="Ej: 15000" />
 
-      <label class="field-label">Categoría</label>
+      <label class="field-label" for="txCategory">Categoría</label>
       <select id="txCategory"></select>
 
-      <label class="field-label">Nota / Descripción (opcional)</label>
+      <label class="field-label" for="txNote">Nota / Descripción (opcional)</label>
       <input id="txNote" type="text" placeholder="Ej: Pago de almuerzo" />
 
-      <button class="btn btn-primary" style="margin-top:16px" onclick="saveTx()">Guardar movimiento</button>
-    </div>
-  </div>
+      <button type="submit" class="btn btn-primary" style="margin-top:16px">Guardar movimiento</button>
+    </form>
+  </dialog>
 
-  <!-- MODAL PERFIL -->
-  <div id="profileModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-head">
-        <h3>Mi perfil</h3>
-        <button class="icon-btn" onclick="closeModal('profileModal')">Cerrar</button>
-      </div>
-      <div class="avatar-picker">
-        <div id="editAvatarPreview" class="avatar-preview">U</div>
-        <div style="flex:1">
-          <label class="field-label" style="margin:0 0 6px">Cambiar foto</label>
+  <!-- DIALOG TRANSFERIR ENTRE CUENTAS -->
+  <dialog id="transferDialog" class="sheet">
+    <form onsubmit="event.preventDefault(); saveInternalTransfer();">
+      <header class="sheet-head">
+        <h2>⇄ Transferir entre cuentas</h2>
+        <button type="button" class="icon-btn" onclick="closeDialog('transferDialog')">Cerrar</button>
+      </header>
+      <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">
+        Mueve dinero de una cuenta a otra sin alterar tu saldo total.
+      </p>
+
+      <label class="field-label" for="trFrom">Desde (origen)</label>
+      <select id="trFrom"></select>
+
+      <label class="field-label" for="trTo">Hacia (destino)</label>
+      <select id="trTo"></select>
+
+      <label class="field-label" for="trAmount">Monto ($)</label>
+      <input id="trAmount" type="number" step="0.01" inputmode="decimal" placeholder="Ej: 10000" />
+
+      <label class="field-label" for="trNote">Nota (opcional)</label>
+      <input id="trNote" type="text" placeholder="Ej: Paso saldo a Personal Pay" />
+
+      <p id="trError" class="error-msg" role="alert"></p>
+      <button type="submit" class="btn btn-primary" style="margin-top:8px">Confirmar transferencia</button>
+    </form>
+  </dialog>
+
+  <!-- DIALOG PERFIL Y RESPALDO JSON -->
+  <dialog id="profileDialog" class="sheet">
+    <form onsubmit="event.preventDefault(); saveProfile();">
+      <header class="sheet-head">
+        <h2>Perfil y respaldo JSON</h2>
+        <button type="button" class="icon-btn" onclick="closeDialog('profileDialog')">Cerrar</button>
+      </header>
+
+      <fieldset class="avatar-picker" style="border-style:solid;">
+        <figure id="editAvatarPreview" class="avatar-preview">U</figure>
+        <div style="flex:1;min-width:0;">
+          <label class="field-label" for="editAvatarInput" style="margin:0 0 6px">Cambiar foto</label>
           <input id="editAvatarInput" type="file" accept="image/*" style="padding:8px;font-size:12px;" onchange="previewImage(this, 'edit')" />
         </div>
-      </div>
-      <label class="field-label">Nombre de usuario</label>
+      </fieldset>
+
+      <label class="field-label" for="editUsername">Nombre de usuario</label>
       <input id="editUsername" type="text" />
+
       <div style="display:flex;gap:8px;margin-top:14px">
-        <button class="btn btn-primary" onclick="saveProfile()">Guardar cambios</button>
-        <button class="btn btn-danger" onclick="logout()">Cerrar sesión</button>
+        <button type="submit" class="btn btn-primary">Guardar perfil</button>
+        <button type="button" class="btn btn-danger" onclick="logout()">Cerrar sesión</button>
       </div>
-    </div>
-  </div>
+
+      <section class="backup-box" aria-label="Respaldo y restauración JSON">
+        <small>Exportá un archivo JSON para guardar o pasar tus datos a otro celular, o importá uno para restaurar.</small>
+        <div class="row-2">
+          <button type="button" class="btn btn-secondary" onclick="exportJsonBackup()">Exportar JSON</button>
+          <label class="btn btn-secondary" style="text-align:center;margin:0;cursor:pointer;">
+            Importar JSON
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importJsonBackup(this)" />
+          </label>
+        </div>
+        <p id="backupStatus" class="error-msg" style="color:var(--accent)"></p>
+      </section>
+    </form>
+  </dialog>
 
   <script>
     const USERS_KEY = 'mb_users_v1';
@@ -965,10 +1088,10 @@
           ? `<img src="${u.avatar}" alt="${u.username}" />`
           : (u.username[0] || 'U').toUpperCase();
         return `
-          <div class="user-chip" onclick="selectSavedUser('${u.username.replace(/'/g,"\\'")}')">
-            <div class="avatar-preview" style="width:36px;height:36px;font-size:14px">${av}</div>
+          <li class="user-chip" onclick="selectSavedUser('${u.username.replace(/'/g,"\\'")}')">
+            <figure class="avatar-preview" style="width:36px;height:36px;font-size:14px">${av}</figure>
             <div><strong style="font-size:14px">${u.username}</strong><small style="display:block;color:var(--muted);font-size:11px">Tocar para elegir</small></div>
-          </div>
+          </li>
         `;
       }).join('');
     }
@@ -1032,7 +1155,7 @@
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
       state = null;
-      closeModal('profileModal');
+      closeDialog('profileDialog');
       showAuth();
     }
 
@@ -1064,7 +1187,8 @@
       document.getElementById('editAvatarPreview').innerHTML = currentUser.avatar
         ? `<img src="${currentUser.avatar}" alt="${currentUser.username}" />`
         : (currentUser.username[0] || 'U').toUpperCase();
-      document.getElementById('profileModal').classList.add('open');
+      document.getElementById('backupStatus').textContent = '';
+      document.getElementById('profileDialog').showModal();
     }
 
     function saveProfile() {
@@ -1079,7 +1203,70 @@
         currentUser = users[idx];
         renderHeader();
       }
-      closeModal('profileModal');
+      closeDialog('profileDialog');
+    }
+
+    function exportJsonBackup() {
+      if (!currentUser || !state) return;
+      const payload = {
+        app: 'Mi Billetera',
+        exportedAt: new Date().toISOString(),
+        user: {
+          username: currentUser.username,
+          avatar: currentUser.avatar || ''
+        },
+        data: state
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `respaldo-billetera-${currentUser.username.toLowerCase().replace(/\s+/g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      document.getElementById('backupStatus').textContent = 'Respaldo JSON descargado.';
+    }
+
+    function importJsonBackup(input) {
+      const file = input.files && input.files[0];
+      if (!file || !currentUser) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedData = parsed.data || parsed;
+          if (!Array.isArray(importedData.transactions)) {
+            document.getElementById('backupStatus').style.color = 'var(--danger)';
+            document.getElementById('backupStatus').textContent = 'Archivo JSON no válido.';
+            return;
+          }
+          state = {
+            accounts: Array.isArray(importedData.accounts) ? importedData.accounts : [],
+            categories: Array.isArray(importedData.categories) ? importedData.categories : [],
+            transactions: importedData.transactions
+          };
+          saveState();
+          if (parsed.user && parsed.user.username) {
+            const users = getUsers();
+            const idx = users.findIndex(u => u.id === currentUser.id);
+            if (idx >= 0) {
+              users[idx].username = parsed.user.username;
+              if (parsed.user.avatar !== undefined) users[idx].avatar = parsed.user.avatar;
+              saveUsers(users);
+              currentUser = users[idx];
+              renderHeader();
+            }
+          }
+          renderAll();
+          document.getElementById('backupStatus').style.color = 'var(--accent)';
+          document.getElementById('backupStatus').textContent = 'Datos importados correctamente.';
+        } catch {
+          document.getElementById('backupStatus').style.color = 'var(--danger)';
+          document.getElementById('backupStatus').textContent = 'Error al leer el JSON.';
+        }
+      };
+      reader.readAsText(file);
+      input.value = '';
     }
 
     function money(n) {
@@ -1129,49 +1316,56 @@
       const accBox = document.getElementById('homeAccountsList');
       accBox.innerHTML = state.accounts.length
         ? state.accounts.map(a => `
-            <div class="account-row">
-              <div class="row-left">
-                <span class="account-dot" style="background:${a.color}"></span>
-                <div class="row-info">
+            <li class="list-item">
+              <div class="item-main">
+                <span class="color-dot" style="background:${a.color}"></span>
+                <div class="item-text">
                   <strong>${a.name}</strong>
                   <small>Cuenta virtual</small>
                 </div>
               </div>
               <strong style="color:var(--accent)">${money(b.byAccount[a.id] || 0)}</strong>
-            </div>
+            </li>
           `).join('')
-        : '<div class="empty">No tenés cuentas cargadas.</div>';
+        : '<li class="empty">No tenés cuentas cargadas.</li>';
 
       const recent = [...state.transactions].sort((x, y) => new Date(y.date) - new Date(x.date)).slice(0, 5);
       document.getElementById('homeRecentList').innerHTML = recent.length
         ? recent.map(txHtml).join('')
-        : '<div class="empty">Sin movimientos todavía.</div>';
+        : '<li class="empty">Sin movimientos todavía.</li>';
     }
 
     function txHtml(t) {
+      const isInternal = Boolean(t.transferGroupId);
       const cat = state.categories.find(c => c.id === t.categoryId) || { name: 'General', color: '#38bdf8' };
+      const dotColor = isInternal ? '#38bdf8' : cat.color;
       const acc = t.section === 'Transferencia'
         ? state.accounts.find(a => a.id === t.accountId)
         : null;
       const sign = t.type === 'ingreso' ? '+' : '−';
       const cls = t.type === 'ingreso' ? 'amount-pos' : 'amount-neg';
+      const badgeClass = isInternal ? 'badge badge-transfer' : 'badge';
+      const badgeText = isInternal
+        ? `⇄ ${t.section}${acc ? ' · ' + acc.name : ''}`
+        : `${t.section}${acc ? ' · ' + acc.name : ''}`;
+
       return `
-        <div class="tx-row">
-          <div class="row-left">
-            <span class="cat-dot" style="background:${cat.color}"></span>
-            <div class="row-info">
+        <li class="list-item">
+          <div class="item-main">
+            <span class="color-dot" style="background:${dotColor}"></span>
+            <div class="item-text">
               <strong>${t.note || cat.name}</strong>
               <small>
-                <span class="badge">${t.section}${acc ? ' · ' + acc.name : ''}</span>
+                <span class="${badgeClass}">${badgeText}</span>
                 ${formatDateTime(t.date)}
               </small>
             </div>
           </div>
           <div style="text-align:right;flex-shrink:0">
             <div class="${cls}">${sign}${money(t.amount)}</div>
-            <button onclick="deleteTx('${t.id}')" style="background:none;border:none;color:var(--muted);font-size:11px;cursor:pointer;padding:2px 0">Eliminar</button>
+            <button type="button" onclick="deleteTx('${t.id}')" style="background:none;border:none;color:var(--muted);font-size:11px;cursor:pointer;padding:2px 0">Eliminar</button>
           </div>
-        </div>
+        </li>
       `;
     }
 
@@ -1195,7 +1389,7 @@
       document.getElementById('historyCount').textContent = `${list.length} mov.`;
       document.getElementById('historyList').innerHTML = list.length
         ? list.map(txHtml).join('')
-        : '<div class="empty">No hay movimientos con esos filtros.</div>';
+        : '<li class="empty">No hay movimientos con esos filtros.</li>';
     }
 
     function clearFilters() {
@@ -1209,17 +1403,17 @@
     function renderAccounts() {
       const b = calcBalances();
       document.getElementById('manageAccountsList').innerHTML = state.accounts.map(a => `
-        <div class="account-row">
-          <div class="row-left">
-            <span class="account-dot" style="background:${a.color}"></span>
-            <div class="row-info">
+        <li class="list-item">
+          <div class="item-main">
+            <span class="color-dot" style="background:${a.color}"></span>
+            <div class="item-text">
               <strong>${a.name}</strong>
               <small>Saldo: ${money(b.byAccount[a.id] || 0)}</small>
             </div>
           </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteAccount('${a.id}')">Borrar</button>
-        </div>
-      `).join('') || '<div class="empty">Agregá tu primera billetera virtual.</div>';
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteAccount('${a.id}')">Borrar</button>
+        </li>
+      `).join('') || '<li class="empty">Agregá tu primera billetera virtual.</li>';
     }
 
     function addAccount() {
@@ -1240,17 +1434,17 @@
 
     function renderCategories() {
       document.getElementById('manageCategoriesList').innerHTML = state.categories.map(c => `
-        <div class="cat-row">
-          <div class="row-left">
-            <span class="cat-dot" style="background:${c.color}"></span>
-            <div class="row-info">
+        <li class="list-item">
+          <div class="item-main">
+            <span class="color-dot" style="background:${c.color}"></span>
+            <div class="item-text">
               <strong>${c.name}</strong>
               <small>Tipo: ${c.type}</small>
             </div>
           </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteCategory('${c.id}')">Borrar</button>
-        </div>
-      `).join('') || '<div class="empty">Sin categorías.</div>';
+          <button type="button" class="btn btn-danger btn-sm" onclick="deleteCategory('${c.id}')">Borrar</button>
+        </li>
+      `).join('') || '<li class="empty">Sin categorías.</li>';
     }
 
     function addCategory() {
@@ -1293,7 +1487,7 @@
         .map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 
       toggleTxAccount();
-      document.getElementById('txModal').classList.add('open');
+      document.getElementById('txDialog').showModal();
     }
 
     function toggleTxAccount() {
@@ -1301,8 +1495,87 @@
       document.getElementById('txAccountWrap').classList.toggle('hidden', !isTransfer);
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+    function openTransferModal() {
+      const opts = [
+        `<option value="CASH">Efectivo</option>`,
+        ...state.accounts.map(a => `<option value="${a.id}">${a.name}</option>`)
+      ].join('');
+      const fromEl = document.getElementById('trFrom');
+      const toEl = document.getElementById('trTo');
+      fromEl.innerHTML = opts;
+      toEl.innerHTML = opts;
+      if (state.accounts.length >= 2) {
+        fromEl.value = state.accounts[0].id;
+        toEl.value = state.accounts[1].id;
+      } else if (state.accounts.length === 1) {
+        fromEl.value = 'CASH';
+        toEl.value = state.accounts[0].id;
+      }
+      document.getElementById('trAmount').value = '';
+      document.getElementById('trNote').value = '';
+      document.getElementById('trError').textContent = '';
+      document.getElementById('transferDialog').showModal();
+    }
+
+    function getAccountLabel(val) {
+      if (val === 'CASH') return 'Efectivo';
+      const acc = state.accounts.find(a => a.id === val);
+      return acc ? acc.name : 'Cuenta';
+    }
+
+    function saveInternalTransfer() {
+      const fromVal = document.getElementById('trFrom').value;
+      const toVal = document.getElementById('trTo').value;
+      const amount = parseFloat(document.getElementById('trAmount').value);
+      const note = document.getElementById('trNote').value.trim();
+      const err = document.getElementById('trError');
+
+      if (!amount || amount <= 0) {
+        err.textContent = 'Ingresá un monto mayor a 0.';
+        return;
+      }
+      if (fromVal === toVal) {
+        err.textContent = 'Elegí dos cuentas distintas.';
+        return;
+      }
+
+      const now = new Date().toISOString();
+      const groupId = 'tr_' + Date.now();
+      const fromName = getAccountLabel(fromVal);
+      const toName = getAccountLabel(toVal);
+
+      state.transactions.push({
+        id: groupId + '_out',
+        transferGroupId: groupId,
+        section: fromVal === 'CASH' ? 'Efectivo' : 'Transferencia',
+        accountId: fromVal === 'CASH' ? null : fromVal,
+        type: 'egreso',
+        amount,
+        categoryId: 'cat_varios',
+        note: note || `Transferencia a ${toName}`,
+        date: now
+      });
+
+      state.transactions.push({
+        id: groupId + '_in',
+        transferGroupId: groupId,
+        section: toVal === 'CASH' ? 'Efectivo' : 'Transferencia',
+        accountId: toVal === 'CASH' ? null : toVal,
+        type: 'ingreso',
+        amount,
+        categoryId: 'cat_varios',
+        note: note || `Transferencia desde ${fromName}`,
+        date: now
+      });
+
+      saveState();
+      closeDialog('transferDialog');
+      renderAll();
+    }
+
+    function closeDialog(id) {
+      const el = document.getElementById(id);
+      if (el && el.open) el.close();
     }
 
     function saveTx() {
@@ -1325,12 +1598,17 @@
         date: new Date().toISOString()
       });
       saveState();
-      closeModal('txModal');
+      closeDialog('txDialog');
       renderAll();
     }
 
     function deleteTx(id) {
-      state.transactions = state.transactions.filter(t => t.id !== id);
+      const target = state.transactions.find(t => t.id === id);
+      if (target && target.transferGroupId) {
+        state.transactions = state.transactions.filter(t => t.transferGroupId !== target.transferGroupId);
+      } else {
+        state.transactions = state.transactions.filter(t => t.id !== id);
+      }
       saveState();
       renderAll();
     }
